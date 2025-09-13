@@ -1,0 +1,57 @@
+# Agent Python médical - Template LiveKit officiel
+# syntax=docker/dockerfile:1
+ARG PYTHON_VERSION=3.11.6
+FROM python:${PYTHON_VERSION}-slim
+
+# Prevents Python from writing pyc files.
+ENV PYTHONDONTWRITEBYTECODE=1
+
+# Keeps Python from buffering stdout and stderr to avoid situations where
+# the application crashes without emitting any logs due to buffering.
+ENV PYTHONUNBUFFERED=1
+
+# Create a non-privileged user that the app will run under.
+ARG UID=10001
+RUN adduser \
+    --disabled-password \
+    --gecos "" \
+    --home "/home/appuser" \
+    --shell "/sbin/nologin" \
+    --uid "${UID}" \
+    appuser
+
+# Install gcc, g++ and other build dependencies.
+RUN apt-get update && \
+    apt-get install -y \
+    gcc \
+    g++ \
+    python3-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+USER appuser
+
+RUN mkdir -p /home/appuser/.cache
+RUN chown -R appuser /home/appuser/.cache
+
+WORKDIR /home/appuser
+
+# Copier les dépendances et installer
+COPY requirements.txt .
+RUN python -m pip install --user --no-cache-dir -r requirements.txt
+
+# Copier les fichiers de l'agent
+COPY agent_3models_local_only.py .
+COPY calendar_server.py .
+COPY twilio_server.py .
+COPY dashboard_integration.py .
+COPY service-account.json .
+
+# Ensure that any dependent models are downloaded at build-time
+# RUN python agent_3models_local_only.py download-files
+
+# Expose le port pour l'API (pas nécessaire car c'est un agent LiveKit)
+# EXPOSE 8000
+
+# Run the application.
+ENTRYPOINT ["python", "agent_3models_local_only.py"]
+CMD ["start"]

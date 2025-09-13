@@ -1,0 +1,36 @@
+# LiveKit Agents avec support Hedra Avatar + Azure 3 modèles
+livekit-agents[hedra]==1.2.6
+livekit-plugins-noise-cancellation~=0.2
+livekit-api>=0.15.0
+python-dotenv
+
+# Support Azure pour agent_3models.py (STT + LLM + TTS séparés)
+livekit-plugins-azure==1.2.6
+livekit-plugins-openai==1.2.6
+azure-cognitiveservices-speech>=1.30.0
+
+# Support Google Gemini pour vision temps réel
+livekit-plugins-google~=0.2.0
+
+# Support Silero VAD (Voice Activity Detection) - Version compatible Python 3.11
+livekit-plugins-silero==1.2.6
+
+# FastAPI et dépendances
+fastapi>=0.68.0
+uvicorn>=0.15.0
+python-multipart>=0.0.5
+
+# Dépendances supplémentaires pour le développement
+asyncio
+websockets
+aiohttp>=3.8.0
+
+# Outils MCP et Google Calendar
+mcp>=1.0.0
+fastmcp>=0.1.0
+google-auth>=2.0.0
+google-auth-oauthlib>=1.0.0
+google-auth-httplib2>=0.1.0
+google-api-python-client>=2.0.0
+requests>=2.25.0
+twilio>=8.0.0 

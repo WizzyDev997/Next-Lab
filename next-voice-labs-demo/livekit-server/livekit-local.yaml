@@ -1,0 +1,30 @@
+# Configuration LiveKit Server simplifiée pour Azure Container Apps
+port: 7880
+bind_addresses:
+  - "0.0.0.0"
+
+# Logging
+log_level: debug
+
+# Keys for production
+keys:
+  devkey: secretsecretsecretsecretsecretsecret
+
+# RTC Configuration minimaliste - TCP uniquement pour Azure Container Apps
+rtc:
+  use_external_ip: false
+  tcp_port: 7880
+  # Pas d'UDP - mode TCP uniquement pour compatibility
+  
+# Room configuration
+room:
+  auto_create: true
+  max_participants: 100
+
+# Turn server (disabled, Azure gère le NAT)
+turn:
+  enabled: false
+
+# Prometheus metrics pour monitoring Azure
+prometheus:
+  port: 6060
